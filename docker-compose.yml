@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/store_api?createDatabaseIfNotExist=true
+      - SPRING_DATASOURCE_USERNAME=springuser
+      - SPRING_DATASOURCE_PASSWORD=MyPassword!
+    depends_on:
+      db:
+          condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=MyPassword!
+      - MYSQL_DATABASE=store_api
+      - MYSQL_USER=springuser
+      - MYSQL_PASSWORD=MyPassword!
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pMyPassword!"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

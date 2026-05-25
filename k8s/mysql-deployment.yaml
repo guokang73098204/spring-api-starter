@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql
+  template:
+    metadata:
+      labels:
+        app: mysql
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: MyPassword!
+            - name: MYSQL_DATABASE
+              value: store_api
+            - name: MYSQL_USER
+              value: springuser
+            - name: MYSQL_PASSWORD
+              value: MyPassword!
+          ports:
+            - containerPort: 3306
